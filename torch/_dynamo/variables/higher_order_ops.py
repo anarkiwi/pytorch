@@ -5136,6 +5136,11 @@ class InvokeSubgraphHigherOrderVariable(WrapHigherOrderVariable):
     ) -> VariableTracker:
         # This flattens the kwargs into lifted args
         assert self._HOP_NAME is not None
+
+        # TODO: make this better
+        old_mod_name = torch.fx.traceback.current_meta.get("custom", {}).get("mod_name", None)
+        if old_mod_name:
+            del torch.fx.traceback.current_meta["custom"]["mod_name"]
         (
             p_args,
             p_kwargs,
@@ -5145,6 +5150,8 @@ class InvokeSubgraphHigherOrderVariable(WrapHigherOrderVariable):
             body_name,
             body_graph_output_vts,
         ) = self.create_wrapped_node(tx, args[0], args[1:], kwargs, self._HOP_NAME)
+        if old_mod_name:
+            torch.fx.traceback.current_meta["custom"]["mod_name"] = old_mod_name
 
         if len(p_kwargs) > 0:
             unimplemented(
