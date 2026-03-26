@@ -169,12 +169,12 @@ optree==0.17.0 ; python_version >= "3.14"
 #test_pointwise_ops.py, test_dtensor_ops.py, test_torchinductor.py, test_fx.py,
 #test_fake_tensor.py, test_mps.py
 
-pillow==11.0.0
+pillow==12.1.1
 #Description:  Python Imaging Library fork
 #Pinned versions: 11.0.0
 #test that import:
 
-protobuf==5.29.5
+protobuf==5.29.6
 #Description:  Google's data interchange format
 #Pinned versions: 5.29.5
 #test that import: test_tensorboard.py, test/onnx/*
@@ -391,7 +391,7 @@ cmake==3.31.6
 tlparse==0.4.0
 #Description: required for log parsing
 
-filelock==3.20.1
+filelock==3.20.3
 #Description: required for inductor testing
 
 cuda-bindings>=12.0,<13.0 ; platform_machine != "s390x" and platform_system != "Darwin"
@@ -409,5 +409,5 @@ tqdm>=4.66.0
 #test that import: benchmarks/dynamo/*
 
 Jinja2==3.1.6
-aiohttp==3.13.2
+aiohttp==3.13.3
 #Description: required for torch.distributed.debug
